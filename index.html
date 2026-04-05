@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>TO-DO</title>
+</head>
+<body>
+    
+    <!-- Encabezado de la pagina -->
+    <header>
+        <h1 class="title">TO-DO LIST</h1>
+        <h2 class="title title--name">Oscar Javier Moreno Orozco</h2>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+
+        <!-- Titulo y tareas -->
+        <h3>TASK MANAGER</h3>
+
+        <div class="data-container">
+            <p class="data-container__data">
+                <span class="data-container__number" id="completedTask">0</span> de 
+                <span class="data-container__number" id="totalTask">0</span> tareas completadas
+            </p>
+        </div>
+
+        <!-- Formulario -->
+        <div class="form" id="taskForm">
+
+            <!-- Opcion para escribir la tarea -->
+            <label class="form__task">ESCRIBE UNA TAREA:
+                <input class="form__task-input" type="text" name="task" id="inputTask" placeholder="¿Qué vas a hacer hoy?">
+            </label>
+
+            <!-- Para elegir la tarea -->
+            <label class="form__task">ELIGE UNA CATEGORIA:
+                <select class="form__task-input form__task-select" id="categorySelect">
+                    <option value="💼">💼 TRABAJO</option>
+                    <option value="📚">📚 ESTUDIO</option>
+                    <option value="👤">👤 PERSONAL</option>
+                    <option value="🔴">🔴 URGENTE</option>
+                    <option value="⭐">⭐ OTRA...</option>
+                </select>
+            </label>
+
+            <!-- Campo de "Elige otra opción" -->
+            <div class="new-category-container" id="otherCategoryContainer">
+
+                <!-- Para escribir la categoria -->
+                <label class="form__task">ESCRIBE TU CATEGORÍA PERSONALIZADA:
+                    <input class="form__task-input" type="text" name="task" id="inputNewCategory" placeholder="Nombre de la categoría">
+                </label>
+
+                <!-- Para seleccionar el emoji de la nueva categoria -->
+                <label class="form__task">ELIGE UN EMOJI PARA TU CATEGORÍA:
+                    <select class="form__task-input form__task-select" style="--select-width: 20%; --font-size: 1.5rem;" id="emojiPicker">               
+                        <!-- Productividad -->
+                        <option value="📌">📌</option>
+                        <option value="📅">📅</option>
+                        <option value="📝">📝</option>
+                        <option value="📂">📂</option>
+
+                        <!-- Energía / Acción -->
+                        <option value="🚀">🚀</option>
+                        <option value="🔥">🔥</option>
+                        <option value="⚡">⚡</option>
+                        <option value="💥">💥</option>
+
+                        <!-- Ideas / Creatividad -->
+                        <option value="💡">💡</option>
+                        <option value="🎯">🎯</option>
+                        <option value="🧠">🧠</option>
+                        <option value="🎨">🎨</option>
+
+                        <!-- Personal -->
+                        <option value="🏃">🏃</option>
+                        <option value="💪">💪</option>
+                        <option value="🛌">🛌</option>
+
+                        <!-- Estudio / Trabajo -->
+                        <option value="💻">💻</option>
+                        <option value="🧑‍💻">🧑‍💻</option>
+                        <option value="🏢">🏢</option>
+
+                        <!-- Prioridad -->
+                        <option value="🟡">🟡</option>
+                        <option value="🟢">🟢</option>
+                        <option value="❗">❗</option>
+
+                        <!-- Extras -->
+                        <option value="❤️">❤️</option>
+                        <option value="🎉">🎉</option>
+                        <option value="🛠️">🛠️</option>
+                    </select>
+                </label>
+
+                <p class="error-message" id="errorNewCategoryMessage">❌ Error debes escribir tu nueva categoría</p>
+
+                <button class="form__btn-add form__btn-new-category btn-hover" id="buttonAddNewCategory">⭐ AGREGAR NUEVA CATEGORIA</button>
+                
+            </div>
+
+            <!-- Boton Para agregar la tarea -->
+            <button class="form__btn-add btn-hover" id="buttonAddTask">➕AGREGAR TAREA</button>           
+        </div>
+
+        <!-- Mensaje de error -->
+        <p class="error-message" id="errorMessage">❌ Debes escribir una tarea antes de agregar</p>
+
+        <!-- Creando la lista de tareas -->
+        <h4 class="task-list-title" id="taskListTitle">TU LISTA DE TAREAS:</h4>
+        <ul class="task-list" id="taskList"></ul>
+
+        <!-- Boton para borrar todas las tareas -->
+        <div class="btn-delete__container" id="showDeleteTask">
+            <button class="form__btn-add btn-hover btn-delete" id="buttonCleanTasks">🗑️ LIMPIAR TAREAS COMPLETADAS</button>
+        </div>
+        
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
